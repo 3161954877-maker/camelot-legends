@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legend Expert Bot | Camelot Legends Archive</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #1a0f09;
+            color: #f3e9d9;
+        }
+        nav {
+            background: #5c3c24;
+            padding: 16px;
+            text-align: center;
+        }
+        nav a {
+            color: #ffebc8;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 18px;
+        }
+        nav a:hover {
+            text-decoration: underline;
+            color: #ffd700;
+        }
+        .header-title {
+            text-align: center;
+            padding: 30px 10px;
+        }
+        .header-title h1 {
+            color: #ffd700;
+            margin-bottom: 10px;
+        }
+        .chat-container {
+            width: 100%;
+            max-width: 700px;
+            height: 75vh;
+            max-height: 650px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #f5e6d3 0%, #e8d4b8 100%);
+            border: 3px solid #8b5a2b;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .quick-questions {
+            padding: 12px 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid #c9a86c;
+            background: rgba(139,90,43,0.05);
+        }
+        .quick-btn {
+            padding: 6px 12px;
+            background: rgba(139,90,43,0.1);
+            border: 1px solid #c9a86c;
+            border-radius: 15px;
+            font-size: 13px;
+            color: #6b4423;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            transition: all 0.2s;
+        }
+        .quick-btn:hover {
+            background: rgba(139,90,43,0.2);
+        }
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .message {
+            display: flex;
+            gap: 10px;
+            max-width: 85%;
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message.bot { align-self: flex-start; }
+        .message.user { align-self: flex-end; flex-direction: row-reverse; }
+        .avatar {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; flex-shrink: 0;
+        }
+        .message.bot .avatar {
+            background: linear-gradient(135deg, #ffd700 0%, #daa520 100%);
+            border: 2px solid #8b5a2b;
+        }
+        .message.user .avatar {
+            background: linear-gradient(135deg, #6b8e23 0%, #556b2f 100%);
+            border: 2px solid #3d4f1f;
+        }
+        .message-content {
+            padding: 12px 16px;
+            border-radius: 12px;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        .message.bot .message-content {
+            background: linear-gradient(135deg, #fff8f0 0%, #f5e6d3 100%);
+            color: #2c1810;
+            border: 1px solid #c9a86c;
+            border-top-left-radius: 4px;
+        }
+        .message.user .message-content {
+            background: linear-gradient(135deg, #6b8e23 0%, #556b2f 100%);
+            color: #fff;
+            border: 1px solid #3d4f1f;
+            border-top-right-radius: 4px;
+        }
+        .typing-indicator { display: flex; gap: 5px; padding: 12px 16px; }
+        .typing-indicator span {
+            width: 8px; height: 8px;
+            background: #8b5a2b;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-8px); opacity: 1; }
+        }
+        .chat-input-container {
+            padding: 15px 20px;
+            border-top: 2px solid #c9a86c;
+            background: rgba(139,90,43,0.05);
+        }
+        .chat-input-wrapper { display: flex; gap: 10px; align-items: center; }
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #c9a86c;
+            border-radius: 25px;
+            font-size: 15px;
+            font-family: 'Georgia', serif;
+            background: #fff8f0;
+            color: #2c1810;
+            outline: none;
+        }
+        .chat-input:focus { border-color: #8b5a2b; }
+        .send-btn {
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #8b5a2b 0%, #6b4423 100%);
+            color: #f5e6d3;
+            font-size: 18px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .send-btn:hover { transform: scale(1.05); }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #382416;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .chat-container { height: 80vh; max-height: none; border-radius: 0; border: none; }
+            nav a { margin: 0 6px; font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="video1.html">Arthur’s Story</a>
+        <a href="video2.html">Knights & Characters</a>
+        <a href="video3.html">Camelot History</a>
+        <a href="chatbot.html">Legend Expert Bot</a>
+    </nav>
+
+    <div class="header-title">
+        <h1>Arthurian Legend Expert Chatbot</h1>
+        <p>Ask any question about Camelot, knights, magic and myths</p>
+    </div>
+
+    <div class="chat-container">
+        <div class="quick-questions">
+            <button class="quick-btn" onclick="askQuestion('Who is King Arthur?')">Who is Arthur?</button>
+            <button class="quick-btn" onclick="askQuestion('What is Excalibur?')">Excalibur</button>
+            <button class="quick-btn" onclick="askQuestion('What is the Holy Grail?')">Holy Grail</button>
+            <button class="quick-btn" onclick="askQuestion('What is the Round Table?')">Round Table</button>
+            <button class="quick-btn" onclick="askQuestion('Who is Merlin?')">Merlin</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="avatar">🧙</div>
+                <div class="message-content">Welcome, noble traveler! I am the Arthurian Expert, keeper of the legends of Camelot. Ask me anything about King Arthur, his knights, the Holy Grail, or the magical world of Avalon.</div>
+            </div>
+        </div>
+        <div class="chat-input-container">
+            <div class="chat-input-wrapper">
+                <input type="text" class="chat-input" id="chatInput" placeholder="Ask about Arthurian legend..." onkeypress="handleKeyPress(event)">
+                <button class="send-btn" onclick="sendMessage()">⚔️</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        CMNS2016 Final Project | Interactive Chatbot Assignment 2
+    </footer>
+
+<script>
+        const synonyms = {
+            'king arthur': 'arthur', 'merlin the wizard': 'merlin', 'merlin': 'merlin',
+            'excalibur': 'excalibur', 'sword in stone': 'caliburn', 'sword in the stone': 'caliburn',
+            'caliburn': 'caliburn', 'the holy grail': 'grail', 'holy grail': 'grail', 'grail': 'grail',
+            'camelot': 'camelot', 'avalon': 'avalon', 'sir lancelot': 'lancelot', 'lancelot': 'lancelot',
+            'queen guinevere': 'guinevere', 'guinevere': 'guinevere', 'sir gawain': 'gawain', 'gawain': 'gawain',
+            'sir galahad': 'galahad', 'galahad': 'galahad', 'mordred': 'mordred',
+            'morgan le fay': 'morgan', 'morgan': 'morgan', 'lady of the lake': 'lady', 'nimue': 'lady', 'vivian': 'lady',
+            'round table': 'roundtable', 'uther pendragon': 'uther', 'uther': 'uther',
+            'battle of camlann': 'camlann', 'camlann': 'camlann', 'siege perilous': 'siege',
+            'green knight': 'greenknight', 'chivalry': 'chivalry', 'knights code': 'chivalry'
+        };
+        const defaultReplies = [
+            "I'm not sure about that, but I know a lot about Arthurian legend. Try asking about the sword, the Grail, or the knights!",
+            "Hmm, I don't have an answer for that. I'm an expert on King Arthur, not everything! Try asking about Camelot or the Round Table.",
+            "That's a bit outside my area of expertise. I know all about Arthur and his knights though - ask me about Excalibur or the Holy Grail!"
+        ];
+        const qaPairs = [
+            [/who is arthur|who was arthur|tell me about arthur|about arthur/, "King Arthur is the legendary British monarch who ruled in the late 5th to early 6th century. He proved his right to the throne by pulling the Sword from the Stone, gathered the Knights of the Round Table, and created the golden age of Camelot."],
+            [/what.*merlin|who is merlin|tell me about merlin/, "Merlin is Arthur's most trusted advisor and court wizard. He possesses powerful magic, including prophecy and shapeshifting. He protected Arthur as a child, helped him unite Britain, and designed the famous Round Table. He was eventually trapped by the Lady of the Lake."],
+            [/who is guinevere|tell me about guinevere/, "Guinevere is Arthur's wife, Queen of Britain, renowned for her extraordinary beauty and grace. Her tragic love affair with Sir Lancelot eventually led to the civil war that destroyed the Round Table and brought about the fall of Camelot."],
+            [/why.*lancelot.*famous|who is lancelot|tell me about lancelot|about lancelot/, "Sir Lancelot is known as the 'perfect knight' for his supreme combat skill and chivalry. He was Arthur's closest friend and greatest knight, but his tragic flaw was his uncontrollable love for Queen Guinevere, which ultimately destroyed Camelot."],
+            [/who is mordred|tell me about mordred/, "Mordred is the illegitimate son of Arthur and his half-sister Morgause. Merlin prophesied he would destroy Britain. He seized the throne while Arthur was at war in France, and ultimately killed Arthur at the Battle of Camlann, though Arthur also slew him."],
+            [/is morgan.*villain|who is morgan|tell me about morgan le fay|morgan le fay/, "Morgan le Fay is a deeply complex figure. She is both a powerful healing enchantress of Avalon and a jealous schemer who repeatedly plots against Arthur and covets the throne. She is one of the most ambiguous characters in Arthurian legend."],
+            [/what.*gawain|who is gawain|tell me about gawain|sir gawain/, "Sir Gawain is Arthur's nephew and one of his most loyal knights. He is famed for his courage, honesty and courtesy, most famously in the story of 'Sir Gawain and the Green Knight' where he proves his honour through a deadly challenge."],
+            [/why.*galahad.*grail|who is galahad|tell me about galahad|sir galahad/, "Sir Galahad is the illegitimate son of Lancelot and Elaine, and the purest knight who ever lived. Because of his perfect sinlessness and spiritual purity, he alone could sit safely in the Siege Perilous and was the only knight to fully achieve the quest for the Holy Grail."],
+            [/who.*lady of the lake|tell me about the lady of the lake|nimue|vivian/, "The Lady of the Lake (known as Viviane or Nimue) is a powerful magical enchantress who rules the mystical waters of Avalon. She gave Arthur the sword Excalibur after he broke Caliburn, and later trapped Merlin after learning all his magical secrets."],
+            [/who.*arthur.*father|arthur.*father|uther pendragon|who is uther/, "Arthur's father is Uther Pendragon, a powerful warlord king who united much of Britain. With Merlin's magical help, Uther disguised himself as Duke Gorlois to sleep with Igraine, conceiving Arthur. Arthur was taken by Merlin at birth and raised in secret."],
+            [/is caliburn.*excalibur|caliburn.*same.*excalibur|difference.*caliburn.*excalibur|are they the same sword/, "No, they are two completely different swords. Caliburn is the Sword in the Stone, which proves Arthur's divine right to rule. Excalibur is a separate magical sword given to Arthur later by the Lady of the Lake, with a blade that blinds enemies and a scabbard that prevents bleeding."],
+            [/what.*sword in the stone|tell me about caliburn|caliburn|sword in stone/, "The Sword in the Stone (Caliburn) is a magical sword embedded in an anvil on a stone, inscribed with the prophecy: 'Whoso pulleth out this sword of this stone and anvil is rightwise king born of all England.' Only the 15-year-old Arthur could pull it free, proving he was the true king."],
+            [/what.*powers.*excalibur|excalibur.*power|tell me about excalibur|what is excalibur/, "Excalibur is the magical sword given to Arthur by the Lady of the Lake. Its blade shines so brightly it blinds enemies in battle. Even more powerful is its scabbard: while wearing it, the wearer will never bleed to death, no matter how badly wounded. Merlin told Arthur the scabbard was worth ten times the sword itself."],
+            [/what.*round table|round table.*meaning|tell me about the round table|why round table/, "The Round Table is Arthur's famous dining table where he and his knights gather. It has no head, meaning no knight - not even Arthur - sits in a position of superiority over others. It symbolises perfect equality, justice and brotherhood between all the knights of Camelot."],
+            [/where is camelot|what is camelot|tell me about camelot/, "Camelot is Arthur's legendary fortress capital and the seat of his court. Its exact historical location is unknown and likely mythical. It represents the heart of Arthurian civilisation: a perfect kingdom of justice, chivalry and peace, and the greatest castle of British legend."],
+            [/what is avalon|where is avalon|tell me about avalon/, "Avalon is a mystical otherworldly island, often called the 'Isle of Apples', ruled by enchantresses including Morgan le Fay and the Lady of the Lake. After the Battle of Camlann, the mortally wounded Arthur was taken there to be healed of his wounds. Legend says he sleeps there still, waiting to return when Britain needs him most."],
+            [/tell me about camlann|battle of camlann|what happened at camlann/, "The Battle of Camlann (dated to around 537 AD) is the final, tragic battle of Arthur's reign. Arthur fought against Mordred's rebel army in Cornwall. Almost every knight on both sides was killed. Arthur killed Mordred with his spear, but Mordred struck Arthur a mortal blow to the head with his sword. It was the end of Camelot."],
+            [/how.*arthur.*excalibur|arthur.*get.*excalibur|how did arthur get excalibur/, "Early in his reign, Arthur broke Caliburn (the Sword in the Stone) while fighting King Pellinore. Merlin took the grieving Arthur to the edge of a magical lake, where an arm rose from the water holding Excalibur. The Lady of the Lake gave the sword to Arthur, warning him to never lose its magical scabbard."],
+            [/what.*holy grail|what is the grail|tell me about the holy grail|holy grail/, "The Holy Grail is the sacred cup used by Jesus Christ at the Last Supper, which Joseph of Arimathea brought to Britain. In Arthurian legend, it becomes the ultimate spiritual quest for the knights: a mystical object of perfect purity that can only be approached by the most sinless and holy of knights."],
+            [/which knights.*grail|who found the grail|who achieved the grail quest|grail knights/, "Three knights achieved the Holy Grail: Sir Galahad (the pure knight who saw the Grail fully and was taken up to heaven), Sir Percival (who accompanied Galahad), and Sir Bors the Younger (the only one who returned alive to Camelot to tell the tale). All other knights either failed or died on the quest."],
+            [/what.*siege perilous|siege perilous|tell me about the dangerous seat/, "The Siege Perilous (the 'Dangerous Seat') is a special empty chair at the Round Table, magically enchanted. It is reserved exclusively for the knight pure enough to achieve the Holy Grail. Any other knight who sits in it will be instantly destroyed by divine fire. Sir Galahad sat in it safely when he arrived at Camelot."],
+            [/why.*lancelot.*guinevere|lancelot.*guinevere.*love|how did lancelot and guinevere meet/, "Lancelot and Guinevere fell deeply and tragically in love despite both being loyal to Arthur. Their secret affair lasted for years. When it was finally exposed by Mordred and Agravain, Arthur was forced by law to condemn Guinevere to burning at the stake. Lancelot rescued her, but the resulting civil war destroyed the Round Table."],
+            [/what happened.*camelot|fall of camelot|why did camelot fall|end of camelot/, "Camelot fell for three reasons: 1) The Grail Quest killed or scattered most of the best knights; 2) Lancelot and Guinevere's affair split the court into two factions; 3) Mordred seized the throne while Arthur was fighting Lancelot in France. After Camlann, with Arthur dead and most knights killed, Camelot crumbled into ruin."],
+            [/tell me about the green knight|green knight|green knight challenge|sir gawain and the green knight/, "The Green Knight is a mysterious supernatural figure who arrives at Camelot one New Year's Eve. He challenges any knight to strike him with his axe, on the condition that he may return the exact same blow exactly one year later. Sir Gawain accepts the challenge and beheads him - but the Green Knight picks up his head and reminds Gawain of their bargain."],
+            [/codes of chivalry|chivalry.*code|what is chivalry|knights code/, "The Arthurian code of chivalry required knights to: be brave and never cowardly in battle; be completely loyal to their king and lord; protect the weak, women and children; never lie or break an oath; be generous and give to the poor; show mercy to defeated enemies; and always fight for justice and right, not personal gain."],
+            [/why.*merlin.*disappear|merlin.*trapped|what happened to merlin|how did merlin die/, "Merlin fell deeply in love with Nimue, the Lady of the Lake. She was afraid of his great power and asked him to teach her all his magical secrets. After she had learned everything, she used Merlin's own magic against him to trap him forever inside a magical cave (or under a stone, or in a hawthorn tree depending on the version), and he was never seen again."],
+            [/sleeping king|arthur.*sleeping|arthur return|will arthur come back/, "This is the most famous Arthurian legend: Arthur did not die at Camlann. He was taken to Avalon to heal his wounds, and he sleeps there still in a hidden cave with his knights around him, waiting for Britain's greatest hour of need. When Britain needs him most, he will return to rule again. He is called 'the Once and Future King' for this reason."],
+            [/how.*legends.*develop|arthurian legend.*origin|where did arthurian legend come from|history of the legends/, "The legends originated in Welsh and Breton oral folktales about a post-Roman British war leader who fought the Saxons. Geoffrey of Monmouth wrote the first full 'history' of Arthur in 1136. French poets like Chretien de Troyes added Lancelot, the Grail and chivalry. Sir Thomas Malory compiled all the tales together in 1485 as 'Le Morte d'Arthur', the definitive version we know today."],
+            [/who was arthur's mother|arthur.*mother|igraine/, "Arthur's mother was Igraine, the beautiful wife of Duke Gorlois of Cornwall. Uther Pendragon lusted after her, and Merlin used magic to disguise Uther as Gorlois so he could enter Tintagel Castle and sleep with her. That night Arthur was conceived. After Gorlois died in battle, Uther married Igraine."],
+            [/how many knights|how many knights of the round table|number of round table knights/, "Different versions give different numbers, but the most common tradition says there were 150 seats at the Round Table. The greatest and most famous included Lancelot, Gawain, Galahad, Percival, Bors, Tristan, Gareth, Kay, Bedivere, and Agravain. One seat - the Siege Perilous - was kept empty for the Grail knight."],
+            [/what happened to excalibur|what happened to the sword after arthur died|throwing excalibur/, "As Arthur lay dying at Camlann, he ordered his last remaining knight Sir Bedivere to throw Excalibur back into the lake from which it came. Bedivere twice lied about throwing it because the sword was too beautiful, but finally obeyed. As it fell, an arm rose from the water, caught the sword, waved it three times, and pulled it under forever."],
+            [/who is sir bedivere|bedivere/, "Sir Bedivere was one of Arthur's oldest and most loyal knights, the first to join him and the last to survive Camlann. He was the knight who threw Excalibur back into the lake at Arthur's dying command, and the only one who remained with Arthur until he was taken to Avalon."],
+            [/who is sir tristan|tristan and isolde|tristan/, "Sir Tristan is one of the greatest knights of the Round Table, famous for his tragic, forbidden love story with Isolde the Fair, the princess of Ireland. Their story is one of the most famous medieval romances, parallel to Lancelot and Guinevere's tragic love."],
+            [/was arthur real|did king arthur really exist|is arthur a real person/, "Historians debate this. There is no conclusive archaeological evidence for a real King Arthur. Most scholars believe the legends are based on a real 5th-6th century Romano-British war leader who led the fight against Saxon invaders, but his story was heavily mythologised over centuries until he became the legendary king we know."]
+        ];
+        function normalizeInput(input) {
+            let normalized = input.toLowerCase().trim().replace(/[^\w\s]/gi, '');
+            const sortedSynonyms = Object.keys(synonyms).sort((a, b) => b.length - a.length);
+            for (const original of sortedSynonyms) {
+                const replacement = synonyms[original];
+                const regex = new RegExp('\\b' + original.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi');
+                normalized = normalized.replace(regex, replacement);
+            }
+            return normalized;
+        }
+        function findAnswer(question) {
+            const normalized = normalizeInput(question);
+            let bestMatch = null, bestScore = 0;
+            for (const [pattern, answer] of qaPairs) {
+                if (pattern.test(normalized)) {
+                    const score = pattern.source.length;
+                    if (score > bestScore) { bestScore = score; bestMatch = answer; }
+                }
+            }
+            return bestMatch || defaultReplies[Math.floor(Math.random() * defaultReplies.length)];
+        }
+        function addMessage(text, isUser = false) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            const avatar = document.createElement('div');
+            avatar.className = 'avatar';
+            avatar.textContent = isUser ? '🛡️' : '🧙';
+            const content = document.createElement('div');
+            content.className = 'message-content';
+            content.textContent = text;
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(content);
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        function addTypingIndicator() {
+            const chatMessages = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot';
+            typingDiv.id = 'typingIndicator';
+            const avatar = document.createElement('div');
+            avatar.className = 'avatar';
+            avatar.textContent = '🧙';
+            const content = document.createElement('div');
+            content.className = 'message-content';
+            const typing = document.createElement('div');
+            typing.className = 'typing-indicator';
+            typing.innerHTML = '<span></span><span></span><span></span>';
+            content.appendChild(typing);
+            typingDiv.appendChild(avatar);
+            typingDiv.appendChild(content);
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) indicator.remove();
+        }
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+            addMessage(text, true);
+            input.value = '';
+            addTypingIndicator();
+            setTimeout(() => {
+                removeTypingIndicator();
+                addMessage(findAnswer(text), false);
+            }, 800 + Math.random() * 700);
+        }
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') sendMessage();
+        }
+        function askQuestion(question) {
+            document.getElementById('chatInput').value = question;
+            sendMessage();
+        }
+        window.onload = () => document.getElementById('chatInput').focus();
+    </script>
+</body>
+</html>

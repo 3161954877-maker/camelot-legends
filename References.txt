@@ -1,0 +1,35 @@
+CMNS2016 Final Project - Reference List
+Project: Camelot Legends Archive (Arthurian Mythology Interactive Website)
+Student: [Your Name], Student ID: c3586627
+
+---
+
+1. All website written content, concept design, page structure, and Arthurian legend text:
+   Original work by student, written specifically for this project.
+
+2. Interactive YouTube video time-triggered button functionality:
+   JavaScript code modified from official YouTube IFrame API open documentation
+   (https://developers.google.com/youtube/iframe_api_reference)
+   Timing logic and button styling implemented by student.
+
+3. Rule-based chatbot synonym matching and response system:
+   JavaScript pattern matching code modified from open-source frontend chatbot tutorial
+   (https://www.w3schools.com/howto/howto_js_chatbot.asp)
+   Full Arthurian legend Q&A dataset (34 question pairs) written entirely by student.
+
+4. Website CSS layout and responsive design:
+   Base responsive structure modified from Creative Commons free medieval-themed webpage template
+   (https://templated.co/ - free for personal and student use)
+   All color schemes, typography, and visual design customized by student; no template images used.
+
+5. Embedded YouTube video media:
+   "King Arthur and the Knights of the Round Table" public educational video
+   Video ID: 9MxIFrPytYs, hosted on YouTube for public educational use.
+
+6. Medieval color palette and design inspiration:
+   Public domain medieval manuscript design references from Wikimedia Commons
+   (https://commons.wikimedia.org/) - no copyrighted images used.
+
+---
+
+Note: All interactive code elements are used under educational fair use for student assignment purposes, with all original functionality and content written and modified by the student as required by course guidelines.
