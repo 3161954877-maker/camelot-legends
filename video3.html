@@ -38,6 +38,17 @@
             color: #ffd700;
             margin-bottom: 10px;
         }
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            border: 2px solid #c9a96e;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
         .container {
             max-width: 700px;
             margin: 0 auto;
@@ -89,17 +100,20 @@
         <a href="video3.html">Camelot History</a>
         <a href="chatbot.html">Legend Expert Bot</a>
     </nav>
-
     <div class="header-title">
         <h1>The Rise and Fall of Camelot</h1>
         <p>The mythical golden age of Britain</p>
     </div>
-
+    <div class="video-container">
+        <video controls>
+            <source src="c4a228ad7966fe16fd26aabf11992b9d.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
     <div class="container">
         <div class="text-block">
             <p>Camelot is Arthur’s mythical capital, designed by Merlin to be a centre of justice. The Round Table stood at its heart, representing equality between all knights with no single leader seated at the head.</p>
         </div>
-
         <div class="timeline">
             <div class="timeline-item">
                 <h4>The Founding (5th Century)</h4>
@@ -122,12 +136,10 @@
                 <p>Mordred seized the throne and married Guinevere. Arthur returned to fight him. In the final battle, almost all knights on both sides died. Arthur killed Mordred but was mortally wounded himself.</p>
             </div>
         </div>
-
         <div class="text-block">
             <p>After Camlann, Camelot crumbled. Arthur was taken to Avalon to heal, and the surviving knights scattered. The golden age was over, but the legend of Camelot lived on, told by bards across centuries as a symbol of perfect justice that was lost, but may one day return.</p>
         </div>
     </div>
-
     <footer>
         CMNS2016 Final Project | All original student content
     </footer>
