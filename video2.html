@@ -38,6 +38,17 @@
             color: #ffd700;
             margin-bottom: 10px;
         }
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            border: 2px solid #c9a96e;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
         .container {
             max-width: 700px;
             margin: 0 auto;
@@ -71,12 +82,16 @@
         <a href="video3.html">Camelot History</a>
         <a href="chatbot.html">Legend Expert Bot</a>
     </nav>
-
     <div class="header-title">
         <h1>Knights & Core Characters</h1>
         <p>The key figures of Arthurian legend</p>
     </div>
-
+    <div class="video-container">
+        <video controls>
+            <source src="b242a9b63beaf81ffcf2bba64044b7bf.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
     <div class="container">
         <div class="char-block">
             <h3>Sir Lancelot</h3>
@@ -103,7 +118,6 @@
             <p>The mystical enchantress of Avalon who gave Arthur Excalibur. She later trapped Merlin after learning all his magical secrets.</p>
         </div>
     </div>
-
     <footer>
         CMNS2016 Final Project | All original student content
     </footer>
